@@ -1,0 +1,3185 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1749c8">
+  <title>HABIT FORGE &amp; LIFT FORGE — 習慣＆ウエイト記録</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --paper: #ffffff;
+      --ink: #172033;
+      --navy: #15254a;
+      --blue-dark: #173d98;
+      --blue: #1749c8;
+      --blue-mid: #2456ce;
+      --blue-soft: #edf3ff;
+      --blue-tint: #eaf0fc;
+      --muted: #65728b;
+      --subtle: #8490a5;
+      --line: #e0e7f2;
+      --line-strong: #cbd7ed;
+      --green: #439b61;
+      --amber: #df9c3e;
+      --purple: #826fd4;
+      --red: #d34b58;
+      --shadow-card: 0 4px 14px rgba(28, 55, 110, 0.045);
+      --shadow-panel: 0 4px 16px rgba(28, 55, 110, 0.045);
+      --shadow-header: 0 3px 16px rgba(20, 50, 110, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans JP", Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    body.font-wide {
+      font-family: "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+    }
+
+    body.font-tall {
+      font-family: "Oswald", "Noto Sans JP", Arial, sans-serif;
+    }
+
+    h1, h2, h3, .brand, .eyebrow, .stat-value, .month-label, .daynum, .week-label, .selected-date, .nav-btn, .subnav a, button {
+      font-family: "Oswald", "Arial Narrow", Arial, sans-serif;
+      letter-spacing: 0.4px;
+    }
+
+    body.font-wide h1,
+    body.font-wide h2,
+    body.font-wide h3,
+    body.font-wide .brand,
+    body.font-wide .eyebrow,
+    body.font-wide .stat-value,
+    body.font-wide .month-label,
+    body.font-wide .daynum,
+    body.font-wide .week-label,
+    body.font-wide .selected-date,
+    body.font-wide .nav-btn,
+    body.font-wide .subnav a,
+    body.font-wide button {
+      font-family: "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+      letter-spacing: 0;
+    }
+
+    body.font-wide .tagline,
+    body.font-wide .sub,
+    body.font-wide .panel-sub,
+    body.font-wide .stat-note,
+    body.font-wide .small-note,
+    body.font-wide .donut-center span,
+    body.font-wide .analysis-pct {
+      font-family: "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+    }
+
+    /* ヘッダー */
+    header {
+      background: var(--paper);
+      color: var(--navy);
+      border-bottom: 1px solid #e4e9f3;
+      box-shadow: var(--shadow-header);
+      padding: 16px max(16px, calc((100vw - 1560px) / 2));
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .brand {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      color: #101828;
+      line-height: 1.1;
+    }
+
+    .brand span {
+      color: var(--blue);
+    }
+
+    .tagline {
+      font-family: "Oswald", sans-serif;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      color: #77839b;
+      margin-top: 3px;
+    }
+
+    .header-tools {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .page-switch {
+      display: inline-flex;
+      background: #f0f4fc;
+      border: 1px solid #d5e0f5;
+      border-radius: 9px;
+      padding: 3px;
+      gap: 4px;
+    }
+
+    .nav-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: #24417f;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .nav-btn.active {
+      background: var(--blue);
+      color: #ffffff;
+      border-color: var(--blue);
+      box-shadow: 0 2px 8px rgba(23, 73, 200, 0.22);
+    }
+
+    .subnav {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .subnav a {
+      font-size: 11px;
+      font-weight: 600;
+      text-decoration: none;
+      color: #24417f;
+      border: 1px solid #dbe4f5;
+      border-radius: 7px;
+      padding: 7px 11px;
+      background: var(--paper);
+      transition: all 0.15s ease;
+    }
+
+    .subnav a:hover {
+      background: var(--blue-soft);
+      border-color: #9db7ef;
+    }
+
+    .font-toggle {
+      background: #f7f9ff;
+      color: var(--blue);
+      border: 1px solid #b9cafa;
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.7px;
+      transition: background 0.15s ease;
+    }
+
+    body.font-wide .font-toggle {
+      background: #e5edff;
+    }
+
+    /* メインコンテナ */
+    main {
+      max-width: 1560px;
+      margin: 22px auto;
+      padding: 0 22px;
+    }
+
+    .page-view {
+      display: none;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    .topline {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 14px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .page-title {
+      font-size: 30px;
+      color: var(--navy);
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.15;
+    }
+
+    .sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .demo-tag {
+      font-size: 11px;
+      color: #55627c;
+      margin-top: 7px;
+    }
+
+    .controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    button, select, input, textarea {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .btn {
+      background: var(--blue);
+      color: #ffffff;
+      border: 1px solid var(--blue);
+      border-radius: 7px;
+      padding: 9px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--blue-mid);
+      border-color: var(--blue-mid);
+    }
+
+    .btn.outline {
+      background: var(--paper);
+      color: var(--blue);
+      border-color: #c4d2ef;
+    }
+
+    .btn.outline:hover {
+      background: var(--blue-soft);
+      border-color: #9db7ef;
+    }
+
+    .btn.danger {
+      background: var(--paper);
+      color: var(--red);
+      border-color: #f0c2c7;
+    }
+
+    .btn.danger:hover {
+      background: #fff3f4;
+      border-color: var(--red);
+    }
+
+    .btn.sm {
+      padding: 6px 10px;
+      font-size: 11px;
+      border-radius: 6px;
+    }
+
+    .select, input[type="date"], input[type="number"], input[type="text"], textarea {
+      background: var(--paper);
+      border: 1px solid #d5deed;
+      border-radius: 7px;
+      padding: 8px 10px;
+      color: var(--ink);
+      font-size: 12px;
+    }
+
+    .select:focus, input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--blue-mid);
+      box-shadow: 0 0 0 3px rgba(36, 86, 206, 0.12);
+    }
+
+    /* 4連サマリーカード */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 17px 19px;
+      min-width: 0;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--blue-mid);
+    }
+
+    .card:nth-child(2)::before {
+      background: var(--green);
+    }
+
+    .card:nth-child(3)::before {
+      background: var(--amber);
+    }
+
+    .card:nth-child(4)::before {
+      background: var(--purple);
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .stat-value {
+      font-size: 32px;
+      line-height: 1.2;
+      margin-top: 6px;
+      font-weight: 600;
+      color: var(--blue-dark);
+      word-break: break-word;
+    }
+
+    .stat-note {
+      font-size: 11px;
+      color: var(--subtle);
+      margin-top: 5px;
+    }
+
+    .track {
+      height: 6px;
+      background: #e8edf7;
+      border-radius: 20px;
+      margin-top: 10px;
+      overflow: hidden;
+    }
+
+    .track i {
+      display: block;
+      height: 100%;
+      background: var(--blue-mid);
+      border-radius: 20px;
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* パネル */
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 20px;
+      margin: 15px 0;
+      box-shadow: var(--shadow-panel);
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 15px;
+    }
+
+    .panel h2 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      margin: 0;
+      color: var(--blue-dark);
+    }
+
+    .panel-sub {
+      font-size: 11px;
+      color: var(--subtle);
+      margin-top: 4px;
+    }
+
+    /* 週間ダッシュボード（習慣ページ） */
+    .weekly-summary {
+      display: grid;
+      grid-template-columns: 170px minmax(260px, 1fr) minmax(190px, 0.7fr);
+      gap: 24px;
+      align-items: center;
+    }
+
+    .weekly-ring {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: conic-gradient(var(--blue-mid) 0deg, #e8edf7 0deg);
+      display: grid;
+      place-items: center;
+      position: relative;
+      margin: auto;
+    }
+
+    .weekly-ring::after {
+      content: "";
+      position: absolute;
+      inset: 13px;
+      border-radius: 50%;
+      background: var(--paper);
+    }
+
+    .weekly-ring > div {
+      z-index: 1;
+      text-align: center;
+    }
+
+    .weekly-ring strong {
+      display: block;
+      font: 700 30px "Oswald", sans-serif;
+      color: var(--blue);
+    }
+
+    .weekly-ring span {
+      font-size: 9px;
+      letter-spacing: 1px;
+      color: #77839b;
+    }
+
+    .weekly-bars {
+      height: 155px;
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      border-bottom: 1px solid #dce4f0;
+      padding: 8px 3px 0;
+    }
+
+    .weekday-bar {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .weekday-bar i {
+      display: block;
+      width: min(100%, 34px);
+      background: #a9bff0;
+      border-radius: 5px 5px 0 0;
+      min-height: 3px;
+    }
+
+    .weekday-bar.today i {
+      background: var(--blue-mid);
+    }
+
+    .weekday-bar span {
+      font-size: 10px;
+      color: #75819a;
+    }
+
+    .weekday-bar small {
+      font-size: 9px;
+      color: #8792a7;
+    }
+
+    .weekly-top {
+      border-left: 1px solid #e5eaf3;
+      padding-left: 18px;
+    }
+
+    .weekly-top h3 {
+      font-size: 13px;
+      color: var(--blue-dark);
+      margin: 0 0 10px;
+    }
+
+    .weekly-top-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      padding: 6px 0;
+      border-bottom: 1px solid #eef1f7;
+    }
+
+    .weekly-top-row strong {
+      color: var(--blue);
+    }
+
+    /* 月・日スイッチ */
+    .month-switch {
+      display: grid;
+      grid-template-columns: 42px minmax(112px, 1fr) 42px;
+      align-items: center;
+      gap: 9px;
+      min-width: 210px;
+    }
+
+    .month-switch button, .day-move button {
+      background: var(--paper);
+      border: 1px solid var(--line-strong);
+      border-radius: 7px;
+      padding: 7px 10px;
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    .month-switch button:hover, .day-move button:hover {
+      background: var(--blue-soft);
+    }
+
+    .month-label {
+      font-size: 18px;
+      color: var(--blue-dark);
+      min-width: 112px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .day-move {
+      display: grid;
+      grid-template-columns: 36px minmax(125px, 1fr) 36px;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .selected-date {
+      font: 700 16px "Oswald", sans-serif;
+      color: var(--blue-dark);
+      min-width: 125px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    /* カレンダー */
+    .calendar {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .weekday {
+      text-align: center;
+      color: var(--muted);
+      font: 600 12px "Oswald", sans-serif;
+      padding: 5px;
+    }
+
+    .calday {
+      min-height: 86px;
+      background: #fbfcff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      text-align: left;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 4px;
+      color: #24324d;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .calday:hover {
+      background: #f0f5ff;
+      border-color: #b7ccf5;
+    }
+
+    .calday.selected {
+      outline: 2px solid var(--blue-mid);
+      outline-offset: -2px;
+      background: var(--blue-soft);
+    }
+
+    .calday.today .daynum::after {
+      content: " TODAY";
+      font-size: 9px;
+      color: var(--blue);
+      font-weight: 700;
+      margin-left: 2px;
+    }
+
+    .daynum {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .calmeta {
+      font-size: 10px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .calvol {
+      font-family: "Oswald", sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--blue-dark);
+    }
+
+    .minidots {
+      display: flex;
+      gap: 3px;
+      flex-wrap: wrap;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #dce4f2;
+    }
+
+    .dot.on {
+      background: var(--blue-mid);
+    }
+
+    /* 月間マトリックステーブル */
+    .tablewrap {
+      overflow: auto;
+      border: 1px solid #dce4f0;
+      border-radius: 8px;
+    }
+
+    table.matrix-table {
+      border-collapse: collapse;
+      width: 100%;
+      min-width: 860px;
+      font-size: 11px;
+    }
+
+    table.matrix-table th,
+    table.matrix-table td {
+      border: 1px solid #e2e8f2;
+      text-align: center;
+      padding: 6px 4px;
+    }
+
+    table.matrix-table thead th {
+      background: var(--blue-tint);
+      color: var(--blue-dark);
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+    }
+
+    table.matrix-table th:first-child,
+    table.matrix-table td:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      background: var(--blue-dark);
+      color: #ffffff;
+      text-align: left;
+      min-width: 170px;
+      padding-left: 10px;
+    }
+
+    table.matrix-table thead th:first-child {
+      z-index: 3;
+    }
+
+    .mday {
+      cursor: pointer;
+      min-width: 26px;
+    }
+
+    .mday.selected {
+      box-shadow: inset 0 0 0 2px var(--blue);
+      background: #d8e5ff !important;
+    }
+
+    .mcheck {
+      width: 14px;
+      height: 14px;
+      accent-color: var(--blue-mid);
+      cursor: pointer;
+    }
+
+    /* 2カラム・デイリー・分析 */
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(290px, 0.8fr);
+      gap: 16px;
+    }
+
+    .habit-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .habit-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfcff;
+      padding: 11px;
+      min-width: 0;
+    }
+
+    .habit-item.done {
+      background: #edf4ff;
+      border-color: #c8d8fa;
+    }
+
+    .habit-item input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--blue-mid);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .habit-item label {
+      font-size: 12px;
+      flex: 1;
+      overflow-wrap: anywhere;
+      cursor: pointer;
+    }
+
+    .done-mark {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--blue);
+      background: #dce8ff;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .chart-row {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .donut-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      min-height: 170px;
+    }
+
+    .donut {
+      width: 155px;
+      height: 155px;
+      border-radius: 50%;
+      background: conic-gradient(var(--blue-mid) 0deg, #e7edf7 0deg);
+      position: relative;
+    }
+
+    .donut::after {
+      content: "";
+      position: absolute;
+      inset: 19px;
+      background: var(--paper);
+      border-radius: 50%;
+    }
+
+    .donut-center {
+      position: absolute;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .donut-center strong {
+      display: block;
+      font: 700 30px "Oswald", sans-serif;
+      color: var(--blue-dark);
+    }
+
+    .donut-center span {
+      font-size: 9px;
+      color: #77839b;
+      letter-spacing: 1px;
+    }
+
+    .legend {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      margin-top: 8px;
+      font-size: 10px;
+      color: #77839b;
+    }
+
+    .legend i {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: var(--blue-mid);
+      margin-right: 5px;
+      border-radius: 2px;
+    }
+
+    .legend .pale {
+      background: #dce4f2;
+    }
+
+    .bar-chart {
+      height: 170px;
+      display: flex;
+      align-items: flex-end;
+      gap: 5px;
+      border-bottom: 1px solid #dce4f0;
+      padding: 8px 2px 0;
+      overflow: hidden;
+    }
+
+    .bar-col {
+      flex: 1;
+      min-width: 5px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .bar-fill {
+      width: min(100%, 24px);
+      background: var(--blue-mid);
+      border-radius: 4px 4px 0 0;
+      min-height: 2px;
+    }
+
+    .bar-col span {
+      font: 9px "Oswald", sans-serif;
+      color: #75819a;
+    }
+
+    .analysis-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .analysis-row {
+      display: grid;
+      grid-template-columns: minmax(100px, 1.1fr) 2fr 68px;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .analysis-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    .analysis-track {
+      height: 8px;
+      background: #e8edf7;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .analysis-track i {
+      display: block;
+      height: 100%;
+      background: var(--blue-mid);
+      border-radius: 10px;
+    }
+
+    .analysis-pct {
+      text-align: right;
+      font: 600 12px "Oswald", sans-serif;
+      color: var(--blue-dark);
+      white-space: nowrap;
+    }
+
+    .note {
+      width: 100%;
+      min-height: 76px;
+      border: 1px solid #d5deed;
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 12px;
+      line-height: 1.55;
+      resize: vertical;
+    }
+
+    .manage-row {
+      display: flex;
+      align-items: center;
+      padding: 9px 4px;
+      border-bottom: 1px solid #e8edf5;
+      gap: 10px;
+    }
+
+    .manage-row span {
+      flex: 1;
+      font-size: 12px;
+    }
+
+    .remove {
+      border: 0;
+      background: none;
+      font-size: 18px;
+      color: var(--red);
+      padding: 0 6px;
+    }
+
+    .addrow {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .addrow input, .addrow select {
+      flex: 1;
+      min-width: 150px;
+    }
+
+    .small-note {
+      font-size: 10px;
+      color: var(--subtle);
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    /* ウエイトトレーニング専用スタイル */
+    .rest-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: #f8faff;
+      border: 1px solid #d8e4fa;
+      border-radius: 10px;
+      padding: 11px 14px;
+      margin-bottom: 15px;
+    }
+
+    .rest-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .rest-clock {
+      font-family: "Oswald", sans-serif;
+      font-size: 23px;
+      font-weight: 700;
+      color: var(--blue);
+      min-width: 68px;
+    }
+
+    .rest-clock.running {
+      color: var(--green);
+    }
+
+    .rest-clock.done {
+      color: var(--red);
+    }
+
+    .session-add-form {
+      display: grid;
+      grid-template-columns: 140px minmax(200px, 1fr) auto;
+      gap: 9px;
+      margin-bottom: 15px;
+      background: #fafcff;
+      border: 1px dashed #c7d6f2;
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .exercise-stack {
+      display: grid;
+      gap: 13px;
+    }
+
+    .ex-card {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fcfdff;
+      padding: 14px;
+    }
+
+    .ex-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #ebf0f8;
+      margin-bottom: 10px;
+    }
+
+    .ex-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ex-title-wrap h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .part-pill {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--blue);
+      background: var(--blue-soft);
+      border: 1px solid #cce0fc;
+      border-radius: 999px;
+      padding: 2px 9px;
+    }
+
+    .sets-scroll {
+      overflow-x: auto;
+    }
+
+    table.sets-table {
+      width: 100%;
+      min-width: 540px;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    table.sets-table th {
+      background: var(--blue-tint);
+      color: var(--blue-dark);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 7px 8px;
+      text-align: left;
+      border-bottom: 1px solid #d5e0f5;
+    }
+
+    table.sets-table td {
+      padding: 6px;
+      border-bottom: 1px solid #eef2f9;
+      vertical-align: middle;
+    }
+
+    table.sets-table tr.completed-set td {
+      background: #f3f8ff;
+    }
+
+    .set-num {
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+      color: var(--blue-dark);
+      text-align: center;
+      width: 42px;
+    }
+
+    .mini-input {
+      width: 100%;
+      min-width: 68px;
+      padding: 6px 8px;
+      font-size: 12px;
+    }
+
+    .rpe-input {
+      width: 72px;
+      min-width: 60px;
+      padding: 6px 8px;
+      font-size: 12px;
+    }
+
+    .set-check {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--blue-mid);
+      cursor: pointer;
+    }
+
+    .pr-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .pr-card {
+      background: #f8faff;
+      border: 1px solid #dfe8f7;
+      border-radius: 9px;
+      padding: 10px 12px;
+    }
+
+    .pr-card span {
+      display: block;
+      font-size: 10px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .pr-card strong {
+      display: block;
+      font-family: "Oswald", sans-serif;
+      font-size: 20px;
+      color: var(--blue-dark);
+      margin-top: 3px;
+    }
+
+    .lift-bars {
+      height: 155px;
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      border-bottom: 1px solid #dce4f0;
+      padding: 8px 4px 0;
+      overflow-x: auto;
+    }
+
+    .lift-col {
+      flex: 1;
+      min-width: 34px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .lift-col i {
+      display: block;
+      width: min(100%, 26px);
+      background: var(--blue-mid);
+      border-radius: 4px 4px 0 0;
+      min-height: 3px;
+    }
+
+    .lift-col span {
+      font-size: 9px;
+      color: #75819a;
+      white-space: nowrap;
+    }
+
+    .lift-col small {
+      font-size: 9px;
+      color: var(--blue-dark);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .hist-wrap {
+      overflow-x: auto;
+      margin-top: 14px;
+      border: 1px solid #e3e9f4;
+      border-radius: 8px;
+    }
+
+    table.hist-table {
+      width: 100%;
+      min-width: 440px;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    table.hist-table th {
+      background: #f3f7ff;
+      color: var(--blue-dark);
+      padding: 8px 10px;
+      text-align: left;
+      font-size: 11px;
+      border-bottom: 1px solid #dce5f5;
+    }
+
+    table.hist-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #eff3fa;
+    }
+
+    .empty-box {
+      text-align: center;
+      padding: 26px 14px;
+      border: 1px dashed #cbd7ed;
+      border-radius: 9px;
+      background: #fafcff;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 60;
+      background: var(--navy);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: 0 6px 20px rgba(20, 40, 90, 0.22);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      color: #8994a8;
+      font: 10px "Oswald", sans-serif;
+      letter-spacing: 2px;
+      padding: 25px;
+    }
+
+    @media (max-width: 850px) {
+      .weekly-summary {
+        grid-template-columns: 130px 1fr;
+      }
+      .weekly-top {
+        grid-column: 1 / -1;
+        border-left: 0;
+        border-top: 1px solid #e5eaf3;
+        padding: 14px 0 0;
+      }
+      .weekly-ring {
+        width: 125px;
+        height: 125px;
+      }
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      header {
+        padding: 14px;
+        position: static;
+      }
+      .header-tools {
+        width: 100%;
+        justify-content: space-between;
+      }
+      main {
+        padding: 0 11px;
+        margin: 15px auto;
+      }
+      .cards {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+      .card {
+        padding: 12px;
+      }
+      .stat-value {
+        font-size: 25px;
+      }
+      .page-title {
+        font-size: 22px;
+      }
+      .panel {
+        padding: 13px;
+      }
+      .habit-list {
+        grid-template-columns: 1fr;
+      }
+      .month-switch {
+        width: 100%;
+        grid-template-columns: 42px minmax(112px, 1fr) 42px;
+      }
+      .day-move {
+        width: 100%;
+        grid-template-columns: 36px minmax(125px, 1fr) 36px;
+      }
+      .calday {
+        min-height: 64px;
+        padding: 5px;
+      }
+      .calmeta {
+        font-size: 9px;
+      }
+      .calendar {
+        gap: 3px;
+      }
+      .chart-row {
+        grid-template-columns: 140px 1fr;
+        gap: 8px;
+      }
+      .donut {
+        width: 125px;
+        height: 125px;
+      }
+      .donut::after {
+        inset: 16px;
+      }
+      .session-add-form {
+        grid-template-columns: 1fr;
+      }
+      .pr-metrics {
+        grid-template-columns: 1fr;
+      }
+      .subnav {
+        display: none;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .chart-row {
+        grid-template-columns: 1fr;
+      }
+      .donut-wrap {
+        min-height: 145px;
+      }
+      .bar-chart {
+        height: 140px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="brand">HABIT &amp; LIFT <span>FORGE</span></div>
+      <div class="tagline">BUILD BETTER HABITS. LIFT STRONGER EVERY DAY.</div>
+    </div>
+
+    <div class="header-tools">
+      <div class="page-switch" role="tablist" aria-label="ページ切り替え">
+        <button type="button" class="nav-btn active" id="tabHabits" role="tab" aria-selected="true" data-page="habits">HABIT PLANNER</button>
+        <button type="button" class="nav-btn" id="tabWorkout" role="tab" aria-selected="false" data-page="workout">WORKOUT TRACKER</button>
+      </div>
+
+      <button class="font-toggle" id="fontToggle" type="button" aria-label="フォント幅を切り替え">FONT：TALL</button>
+
+      <nav class="subnav" id="habitsSubnav" aria-label="習慣ページ内移動">
+        <a href="#trackerPanel">TRACKER</a>
+        <a href="#weekly">WEEKLY</a>
+        <a href="#analysis">ANALYTICS</a>
+        <a href="#habitsManage">SETUP</a>
+      </nav>
+
+      <nav class="subnav" id="workoutSubnav" aria-label="ワークアウトページ内移動" style="display:none;">
+        <a href="#workoutSessionPanel">SESSION</a>
+        <a href="#workoutCalendarPanel">CALENDAR</a>
+        <a href="#workoutProgressPanel">PROGRESS</a>
+        <a href="#workoutManagePanel">SETUP</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== PAGE 1: HABIT PLANNER ==================== -->
+    <div id="pageHabits" class="page-view active" role="tabpanel" aria-labelledby="tabHabits">
+      <div class="topline">
+        <div>
+          <h1 class="page-title">HABIT PLANNER</h1>
+          <div class="sub">毎日の行動を記録し、習慣の積み重ねを可視化。</div>
+          <div class="demo-tag">DEMO MODE｜2026年9月3日〜12月3日の約3か月分のサンプル記録を入力済み</div>
+        </div>
+        <div class="controls">
+          <button class="btn outline" id="hTodayBtn" type="button">TODAY</button>
+          <input type="date" id="hDateJump" aria-label="習慣の日付を選択">
+        </div>
+      </div>
+
+      <section class="cards">
+        <div class="card">
+          <div class="eyebrow">DAILY HABITS</div>
+          <div class="stat-value" id="hDayRate">0%</div>
+          <div class="track"><i id="hDayBar"></i></div>
+          <div class="stat-note">選択日の達成状況</div>
+        </div>
+        <div class="card">
+          <div class="eyebrow">WEEKLY HABITS</div>
+          <div class="stat-value" id="hWeekCount">0 / 0</div>
+          <div class="stat-note">選択週の完了状況</div>
+        </div>
+        <div class="card">
+          <div class="eyebrow">MONTHLY HABITS</div>
+          <div class="stat-value" id="hMonthRate">0%</div>
+          <div class="track"><i id="hMonthBar"></i></div>
+          <div class="stat-note">表示月の達成状況</div>
+        </div>
+        <div class="card">
+          <div class="eyebrow">ALL HABITS</div>
+          <div class="stat-value" id="hAllCount">0</div>
+          <div class="stat-note">登録している習慣数</div>
+        </div>
+      </section>
+
+      <section class="panel weekly-dashboard" id="weekly">
+        <div class="panel-head">
+          <div>
+            <h2>WEEKLY DASHBOARD</h2>
+            <div class="panel-sub">週ごとの達成率を確認して、継続のペースをつかみましょう。</div>
+          </div>
+          <span class="eyebrow">WEEKLY PROGRESS</span>
+        </div>
+        <div class="weekly-summary">
+          <div class="weekly-ring" id="hWeekRing">
+            <div><strong id="hWeekRate">0%</strong><span>THIS WEEK</span></div>
+          </div>
+          <div class="weekly-bars" id="hWeekBars"></div>
+          <div class="weekly-top" id="hWeeklyTop"></div>
+        </div>
+      </section>
+
+      <section class="panel" id="calendar">
+        <div class="panel-head">
+          <div>
+            <h2>MONTHLY CALENDAR</h2>
+            <div class="panel-sub">日付を選択すると、その日のデイリーチェックリストに切り替わります。</div>
+          </div>
+          <div class="month-switch">
+            <button id="hPrevMonth" type="button" aria-label="前月">‹</button>
+            <strong class="month-label" id="hMonthTitle">2026 / 12</strong>
+            <button id="hNextMonth" type="button" aria-label="翌月">›</button>
+          </div>
+        </div>
+        <div class="calendar" id="hCalendarGrid"></div>
+      </section>
+
+      <section class="panel tracker-panel" id="trackerPanel">
+        <div class="panel-head">
+          <div>
+            <h2>MONTHLY HABIT TRACKER</h2>
+            <div class="panel-sub">月の日付と曜日に合わせたチェック表。左右にスクロールできます。</div>
+          </div>
+          <span class="eyebrow" id="hTableMonth"></span>
+        </div>
+        <div class="tablewrap">
+          <table class="matrix-table" id="hTrackerTable"></table>
+        </div>
+      </section>
+
+      <section class="panel" id="daily">
+        <div class="panel-head">
+          <div>
+            <h2>DAILY CHECKLIST</h2>
+            <div class="panel-sub">習慣を達成したらチェック。選択日ごとに記録されます。</div>
+          </div>
+          <div class="day-move">
+            <button id="hPrevDay" type="button" aria-label="前日">‹</button>
+            <strong class="selected-date" id="hDailyDate">2026.12.03</strong>
+            <button id="hNextDay" type="button" aria-label="翌日">›</button>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <div class="habit-list" id="hDailyList"></div>
+            <div style="margin-top: 15px;">
+              <div class="eyebrow" style="margin-bottom: 6px;">DAILY JOURNAL / MEMO</div>
+              <textarea id="hDailyNote" class="note" placeholder="今日の振り返り、気づいたこと、明日の目標など…"></textarea>
+            </div>
+          </div>
+          <div>
+            <div class="eyebrow" style="text-align: center;">DAILY PROGRESS</div>
+            <div class="chart-row">
+              <div class="donut-wrap">
+                <div class="donut" id="hDailyDonut"></div>
+                <div class="donut-center"><strong id="hDonutPct">0%</strong><span>COMPLETED</span></div>
+              </div>
+              <div>
+                <div class="eyebrow">SELECTED DAY RESULT</div>
+                <div class="stat-value" id="hDonutCount">0 / 0</div>
+                <div class="stat-note">完了した習慣</div>
+                <div class="legend">
+                  <span><i></i>完了</span>
+                  <span><i class="pale"></i>未完了</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="analysis">
+        <div class="panel-head">
+          <div>
+            <h2>MONTHLY ANALYSIS</h2>
+            <div class="panel-sub">表示月の達成率をグラフで確認できます。</div>
+          </div>
+          <span class="eyebrow">LIVE STATISTICS</span>
+        </div>
+        <div class="two-col">
+          <div>
+            <div class="eyebrow">DAILY COMPLETION RATE / 日別達成率</div>
+            <div class="bar-chart" id="hMonthBars"></div>
+            <div class="small-note">各棒グラフは1日ごとの達成率です。</div>
+          </div>
+          <div>
+            <div class="eyebrow" style="margin-bottom: 12px;">HABIT PERFORMANCE / 習慣別達成率</div>
+            <div class="analysis-list" id="hHabitAnalysis"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="habitsManage">
+        <div class="panel-head">
+          <div>
+            <h2>MANAGE HABITS</h2>
+            <div class="panel-sub">習慣を追加・削除できます。追加した項目はカレンダーにも反映されます。</div>
+          </div>
+        </div>
+        <div id="hManageList"></div>
+        <form class="addrow" id="hAddForm">
+          <input id="hNewHabit" type="text" maxlength="50" placeholder="新しい習慣（例：英単語を20個覚える）">
+          <button class="btn" type="submit">＋ ADD HABIT</button>
+        </form>
+        <div class="small-note">削除すると、その習慣の過去のチェック記録も削除されます。</div>
+        <div class="controls" style="margin-top: 13px;">
+          <button class="btn outline" id="hExportBtn" type="button">EXPORT HABIT BACKUP</button>
+          <label class="btn outline">
+            IMPORT HABIT BACKUP
+            <input id="hImportFile" type="file" accept=".json,application/json" hidden>
+          </label>
+          <button class="btn outline" id="hResetDemoBtn" type="button">RESET DEMO DATA</button>
+        </div>
+        <div class="small-note">習慣記録はこのブラウザ内に自動保存されます。</div>
+      </section>
+    </div>
+
+    <!-- ==================== PAGE 2: WORKOUT TRACKER ==================== -->
+    <div id="pageWorkout" class="page-view" role="tabpanel" aria-labelledby="tabWorkout">
+      <div class="topline">
+        <div>
+          <h1 class="page-title">LIFT FORGE — WORKOUT TRACKER</h1>
+          <div class="sub">ウエイトトレーニングの種目・重量・回数・RPEを記録し、総負荷量と推定1RMを管理。</div>
+          <div class="demo-tag">DEMO MODE｜2026年9月〜12月のサンプルセッションを収録（編集・新規記録・バックアップ対応）</div>
+        </div>
+        <div class="controls">
+          <button class="btn outline" id="wTodayBtn" type="button">TODAY</button>
+          <div class="day-move">
+            <button id="wPrevDay" type="button" aria-label="前日">‹</button>
+            <strong class="selected-date" id="wSelectedDate">2026.12.04</strong>
+            <button id="wNextDay" type="button" aria-label="翌日">›</button>
+          </div>
+          <input type="date" id="wDateJump" aria-label="トレーニング日付を選択">
+        </div>
+      </div>
+
+      <section class="cards">
+        <div class="card">
+          <div class="eyebrow">TODAY'S VOLUME</div>
+          <div class="stat-value" id="wDayVolume">0 kg</div>
+          <div class="track"><i id="wDayVolBar"></i></div>
+          <div class="stat-note" id="wDaySetsNote">完了 0 セット</div>
+        </div>
+        <div class="card">
+          <div class="eyebrow">WEEKLY TRAINING</div>
+          <div class="stat-value" id="wWeekSessions">0 回</div>
+          <div class="stat-note" id="wWeekVolumeNote">週間負荷 0 kg</div>
+        </div>
+        <div class="card">
+          <div class="eyebrow">MONTHLY VOLUME</div>
+          <div class="stat-value" id="wMonthVolume">0 kg</div>
+          <div class="track"><i id="wMonthVolBar"></i></div>
+          <div class="stat-note" id="wMonthDaysNote">月間トレ 0 日</div>
+        </div>
+        <div class="card">
+          <div class="eyebrow">TOP EST. 1RM</div>
+          <div class="stat-value" id="wTop1rm">0 kg</div>
+          <div class="stat-note" id="wTop1rmEx">対象種目なし</div>
+        </div>
+      </section>
+
+      <section class="panel" id="workoutSessionPanel">
+        <div class="panel-head">
+          <div>
+            <h2>TRAINING SESSION — <span id="wSessionHeading">2026年12月4日</span></h2>
+            <div class="panel-sub">種目を追加して重量（kg）・回数・RPEを入力し、セット完了にチェックを入れてください。</div>
+          </div>
+          <div class="controls">
+            <button class="btn outline sm" id="wCopyPrevBtn" type="button">直近セッションを複製</button>
+            <button class="btn danger sm" id="wClearDayBtn" type="button">この日の記録をクリア</button>
+          </div>
+        </div>
+
+        <div class="rest-bar" aria-label="レストタイマー">
+          <div class="rest-left">
+            <span class="eyebrow">REST TIMER</span>
+            <span class="rest-clock" id="wRestClock">01:30</span>
+            <button class="btn outline sm" type="button" data-rest-sec="60">60s</button>
+            <button class="btn outline sm" type="button" data-rest-sec="90">90s</button>
+            <button class="btn outline sm" type="button" data-rest-sec="120">120s</button>
+            <button class="btn outline sm" type="button" data-rest-sec="180">180s</button>
+          </div>
+          <div class="controls">
+            <button class="btn sm" id="wRestToggleBtn" type="button">START</button>
+            <button class="btn outline sm" id="wRestResetBtn" type="button">RESET</button>
+          </div>
+        </div>
+
+        <form class="session-add-form" id="wAddExForm">
+          <select class="select" id="wFilterPart" aria-label="部位で絞り込み">
+            <option value="ALL">全部位</option>
+            <option value="胸">胸</option>
+            <option value="背中">背中</option>
+            <option value="脚">脚</option>
+            <option value="肩">肩</option>
+            <option value="腕">腕</option>
+            <option value="体幹">体幹</option>
+          </select>
+          <select class="select" id="wExSelect" aria-label="追加する種目"></select>
+          <button class="btn" type="submit">＋ 種目を追加</button>
+        </form>
+
+        <div class="exercise-stack" id="wSessionStack"></div>
+
+        <div style="margin-top: 15px;">
+          <div class="eyebrow" style="margin-bottom: 6px;">WORKOUT LOG / FORM MEMO</div>
+          <textarea id="wSessionNote" class="note" placeholder="グリップ幅、フォームの意識、疲労感や関節の違和感など..."></textarea>
+        </div>
+      </section>
+
+      <section class="panel" id="workoutCalendarPanel">
+        <div class="panel-head">
+          <div>
+            <h2>WORKOUT CALENDAR</h2>
+            <div class="panel-sub">日付を選択すると、その日のトレーニングセッションが表示されます。</div>
+          </div>
+          <div class="month-switch">
+            <button id="wPrevMonth" type="button" aria-label="前月">‹</button>
+            <strong class="month-label" id="wMonthTitle">2026 / 12</strong>
+            <button id="wNextMonth" type="button" aria-label="翌月">›</button>
+          </div>
+        </div>
+        <div class="calendar" id="wCalendarGrid"></div>
+      </section>
+
+      <section class="panel" id="workoutProgressPanel">
+        <div class="panel-head">
+          <div>
+            <h2>STRENGTH PROGRESS &amp; MUSCLE VOLUME</h2>
+            <div class="panel-sub">種目別の自己ベスト・推定1RM推移と、月間の部位別ボリュームを確認できます。</div>
+          </div>
+          <select class="select" id="wProgressExSelect" aria-label="分析する種目"></select>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <div class="pr-metrics">
+              <div class="pr-card">
+                <span>MAX WEIGHT</span>
+                <strong id="wPrWeight">0 kg</strong>
+              </div>
+              <div class="pr-card">
+                <span>EST. 1RM (EPLEY)</span>
+                <strong id="wPr1rm">0 kg</strong>
+              </div>
+              <div class="pr-card">
+                <span>MAX SESSION VOL</span>
+                <strong id="wPrVol">0 kg</strong>
+              </div>
+            </div>
+
+            <div class="eyebrow">SESSION VOLUME TREND / 直近セッション負荷</div>
+            <div class="lift-bars" id="wTrendBars"></div>
+
+            <div class="hist-wrap">
+              <table class="hist-table">
+                <thead>
+                  <tr>
+                    <th>日付</th>
+                    <th>トップセット</th>
+                    <th>推定1RM</th>
+                    <th>総負荷</th>
+                  </tr>
+                </thead>
+                <tbody id="wHistoryBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <div class="eyebrow" style="margin-bottom: 12px;">MUSCLE GROUP VOLUME / 部位別ボリューム</div>
+            <div class="analysis-list" id="wMuscleBars"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="workoutManagePanel">
+        <div class="panel-head">
+          <div>
+            <h2>EXERCISE MASTER &amp; BACKUP</h2>
+            <div class="panel-sub">種目の追加・削除やバックアップ管理を行えます。</div>
+          </div>
+        </div>
+
+        <div id="wExerciseMasterList"></div>
+
+        <form class="addrow" id="wAddMasterForm">
+          <select class="select" id="wNewMasterPart" aria-label="新種目の部位">
+            <option value="胸">胸</option>
+            <option value="背中">背中</option>
+            <option value="脚">脚</option>
+            <option value="肩">肩</option>
+            <option value="腕">腕</option>
+            <option value="体幹">体幹</option>
+          </select>
+          <input type="text" id="wNewMasterName" maxlength="45" placeholder="新しい種目名（例：シーテッドケーブルロウ）">
+          <button class="btn" type="submit">＋ ADD EXERCISE</button>
+        </form>
+
+        <div class="controls" style="margin-top: 14px;">
+          <button class="btn outline" id="wExportBtn" type="button">EXPORT WORKOUT BACKUP</button>
+          <label class="btn outline">
+            IMPORT WORKOUT BACKUP
+            <input id="wImportFile" type="file" accept=".json,application/json" hidden>
+          </label>
+          <button class="btn outline" id="wResetDemoBtn" type="button">RESET WORKOUT DEMO</button>
+        </div>
+        <div class="small-note">ウエイト記録もブラウザの localStorage に自動保存されます。</div>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer>CONSISTENCY IS EVERYTHING — HABITS &amp; IRON ONE DAY AT A TIME</footer>
+
+  <script>
+    (function () {
+      const PAGE_KEY = "forgeActivePageV1";
+      const FONT_KEY = "forgeFontModeV1";
+      const HABIT_STORAGE_KEY = "myHabitsTrackerDemoV1";
+      const WORKOUT_STORAGE_KEY = "liftForgeWorkoutTrackerV1";
+
+      const BODY_PARTS = ["胸", "背中", "脚", "肩", "腕", "体幹"];
+      const DEFAULT_HABITS = [
+        "6:30までに起きる",
+        "勉強を25分以上する",
+        "英単語を20個覚える",
+        "数学・化学の問題を解く",
+        "軽い運動をする",
+        "読書を10分する",
+        "スマホを勉強中に触らない",
+        "寝る前に1日を振り返る"
+      ];
+
+      const DEFAULT_EXERCISES = [
+        { id: "bench-press", name: "ベンチプレス", part: "胸" },
+        { id: "incline-db-press", name: "インクラインダンベルプレス", part: "胸" },
+        { id: "squat", name: "バーベルスクワット", part: "脚" },
+        { id: "rdl", name: "ルーマニアンデッドリフト", part: "脚" },
+        { id: "lat-pulldown", name: "ラットプルダウン", part: "背中" },
+        { id: "barbell-row", name: "バーベルロウ", part: "背中" },
+        { id: "ohp", name: "オーバーヘッドプレス", part: "肩" },
+        { id: "side-raise", name: "サイドレイズ", part: "肩" },
+        { id: "db-curl", name: "ダンベルカール", part: "腕" },
+        { id: "tricep-pushdown", name: "ケーブルトライセプスプッシュダウン", part: "腕" },
+        { id: "hanging-leg-raise", name: "ハンギングレッグレイズ", part: "体幹" }
+      ];
+
+      const habitToday = new Date(2026, 11, 3);
+      habitToday.setHours(0, 0, 0, 0);
+
+      const workoutToday = new Date(2026, 11, 4);
+      workoutToday.setHours(0, 0, 0, 0);
+
+      function dateKey(d) {
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      }
+
+      function parseDate(str) {
+        const parts = String(str || "").split("-").map(Number);
+        if (parts.length !== 3 || parts.some(Number.isNaN)) return new Date(workoutToday);
+        const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+        dt.setHours(0, 0, 0, 0);
+        return dt;
+      }
+
+      function dotDate(d) {
+        return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`;
+      }
+
+      function jpDate(d) {
+        const w = ["日", "月", "火", "水", "木", "金", "土"][d.getDay()];
+        return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日（${w}）`;
+      }
+
+      function esc(s) {
+        return String(s ?? "").replace(/[&<>"']/g, (c) => ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;"
+        }[c]));
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2500);
+      }
+
+      function playBeep() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = 880;
+          gain.gain.value = 0.08;
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.25);
+        } catch (_) {}
+      }
+
+      // ==================== ページ切り替え & フォント切り替え ====================
+      function switchPage(pageName, updateHash = true) {
+        const target = pageName === "workout" ? "workout" : "habits";
+        const isWorkout = target === "workout";
+
+        document.getElementById("pageHabits").classList.toggle("active", !isWorkout);
+        document.getElementById("pageWorkout").classList.toggle("active", isWorkout);
+
+        const tabHabits = document.getElementById("tabHabits");
+        const tabWorkout = document.getElementById("tabWorkout");
+        tabHabits.classList.toggle("active", !isWorkout);
+        tabWorkout.classList.toggle("active", isWorkout);
+        tabHabits.setAttribute("aria-selected", String(!isWorkout));
+        tabWorkout.setAttribute("aria-selected", String(isWorkout));
+
+        document.getElementById("habitsSubnav").style.display = isWorkout ? "none" : "flex";
+        document.getElementById("workoutSubnav").style.display = isWorkout ? "flex" : "none";
+
+        try {
+          localStorage.setItem(PAGE_KEY, target);
+        } catch (_) {}
+        if (updateHash) {
+          try {
+            history.replaceState(null, "", isWorkout ? "#workout" : "#habits");
+          } catch (_) {}
+        }
+      }
+
+      document.querySelectorAll("[data-page]").forEach((btn) => {
+        btn.addEventListener("click", () => switchPage(btn.dataset.page, true));
+      });
+
+      const fontToggle = document.getElementById("fontToggle");
+      function applyFontMode(mode) {
+        const chosen = mode === "wide" ? "wide" : "tall";
+        document.body.classList.toggle("font-wide", chosen === "wide");
+        document.body.classList.toggle("font-tall", chosen === "tall");
+        fontToggle.textContent = chosen === "wide" ? "FONT：WIDE" : "FONT：TALL";
+        try {
+          localStorage.setItem(FONT_KEY, chosen);
+        } catch (_) {}
+      }
+      fontToggle.addEventListener("click", () => {
+        applyFontMode(document.body.classList.contains("font-wide") ? "tall" : "wide");
+      });
+
+      // ==================== HABIT PLANNER データ＆ロジック ====================
+      function createHabitDemo() {
+        const d = {
+          habits: DEFAULT_HABITS.map((name, idx) => ({ id: idx + 1, name })),
+          checks: {},
+          notes: {}
+        };
+        const start = new Date(2026, 8, 3);
+        const end = new Date(2026, 11, 3);
+        for (let cur = new Date(start); cur <= end; cur.setDate(cur.getDate() + 1)) {
+          const k = dateKey(cur);
+          const day = Math.round((cur - start) / 86400000);
+          const dow = cur.getDay();
+          d.checks[k] = {};
+          DEFAULT_HABITS.forEach((_, i) => {
+            const base = [0.68, 0.57, 0.62, 0.54, 0.48, 0.52, 0.50, 0.58][i];
+            const trend = Math.min(0.18, (day / 92) * 0.18);
+            const weekend = (dow === 0 || dow === 6) ? -0.08 : 0;
+            const wave = ((((day + 3) * (i + 5) * 17) % 23) / 100) - 0.11;
+            d.checks[k][i + 1] = (base + trend + weekend + wave) > 0.52;
+          });
+        }
+        d.notes = {
+          "2026-09-03": "今日から習慣記録をスタート。まずは毎日チェックをつけることを目標にする。",
+          "2026-09-18": "勉強を始めるまでに時間がかかった。明日は机に座る時間を先に決める。",
+          "2026-10-05": "英単語と数学を続けられている。短時間でも毎日取り組むのが大切。",
+          "2026-10-22": "スマホを触ってしまう日が多い。勉強中は別の場所に置いてみる。",
+          "2026-11-08": "先月よりチェックできる項目が増えた。運動と読書も少しずつ習慣になってきた。",
+          "2026-11-21": "疲れている日は全部できなくても、できた項目を記録する。",
+          "2026-12-03": "3か月の振り返り。勉強の習慣は安定してきた。次は睡眠とスマホ時間を改善したい。"
+        };
+        return d;
+      }
+
+      function loadHabitData() {
+        try {
+          const raw = localStorage.getItem(HABIT_STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.habits)) {
+              parsed.checks = parsed.checks || {};
+              parsed.notes = parsed.notes || {};
+              return parsed;
+            }
+          }
+        } catch (_) {}
+        return createHabitDemo();
+      }
+
+      let habitData = loadHabitData();
+      let hSelected = new Date(habitToday);
+      let hViewYear = habitToday.getFullYear();
+      let hViewMonth = habitToday.getMonth();
+
+      function saveHabitData() {
+        try {
+          localStorage.setItem(HABIT_STORAGE_KEY, JSON.stringify(habitData));
+        } catch (_) {}
+      }
+
+      function hIsDone(k, id) {
+        return Boolean(habitData.checks[k] && habitData.checks[k][id]);
+      }
+
+      function hSetDone(k, id, val) {
+        if (!habitData.checks[k]) habitData.checks[k] = {};
+        habitData.checks[k][id] = Boolean(val);
+        saveHabitData();
+        renderHabitsAll();
+      }
+
+      function hDaysInViewMonth() {
+        return new Date(hViewYear, hViewMonth + 1, 0).getDate();
+      }
+
+      function hDayRate(k) {
+        if (!habitData.habits.length) return 0;
+        const done = habitData.habits.filter((h) => hIsDone(k, h.id)).length;
+        return Math.round((done / habitData.habits.length) * 100);
+      }
+
+      function renderHWeekly() {
+        const start = new Date(hSelected);
+        start.setDate(start.getDate() - ((start.getDay() + 6) % 7));
+        const labels = ["月", "火", "水", "木", "金", "土", "日"];
+        let total = 0;
+        let possible = 0;
+        const list = [];
+
+        for (let i = 0; i < 7; i++) {
+          const d = new Date(start);
+          d.setDate(start.getDate() + i);
+          const k = dateKey(d);
+          const done = habitData.habits.filter((h) => hIsDone(k, h.id)).length;
+          const pct = habitData.habits.length ? Math.round((done / habitData.habits.length) * 100) : 0;
+          list.push({ d, k, done, pct });
+          total += done;
+          possible += habitData.habits.length;
+        }
+
+        const pct = possible ? Math.round((total / possible) * 100) : 0;
+        document.getElementById("hWeekRate").textContent = `${pct}%`;
+        document.getElementById("hWeekCount").textContent = `${total} / ${possible}`;
+        document.getElementById("hWeekRing").style.background = `conic-gradient(var(--blue-mid) ${pct * 3.6}deg, #e8edf7 0deg)`;
+
+        const selKey = dateKey(hSelected);
+        document.getElementById("hWeekBars").innerHTML = list.map((item, idx) => `
+          <div class="weekday-bar ${item.k === selKey ? "today" : ""}">
+            <small>${item.pct}%</small>
+            <i style="height:${Math.max(3, item.pct)}%;"></i>
+            <span>${labels[idx]}</span>
+          </div>
+        `).join("");
+
+        const ranked = habitData.habits.map((h) => {
+          const c = list.filter((item) => hIsDone(item.k, h.id)).length;
+          return { name: h.name, pct: Math.round((c / 7) * 100) };
+        }).sort((a, b) => b.pct - a.pct).slice(0, 4);
+
+        document.getElementById("hWeeklyTop").innerHTML = "<h3>TOP WEEKLY HABITS</h3>" + (
+          ranked.length
+            ? ranked.map((r) => `<div class="weekly-top-row"><span>${esc(r.name)}</span><strong>${r.pct}%</strong></div>`).join("")
+            : `<div class="sub">習慣を追加してください。</div>`
+        );
+      }
+
+      function renderHCalendar() {
+        const weekdays = ["日", "月", "火", "水", "木", "金", "土"];
+        let html = weekdays.map((w) => `<div class="weekday">${w}</div>`).join("");
+        const firstDow = new Date(hViewYear, hViewMonth, 1).getDay();
+        const n = hDaysInViewMonth();
+        const selKey = dateKey(hSelected);
+        const todayKey = dateKey(habitToday);
+
+        for (let i = 0; i < firstDow; i++) {
+          html += `<div class="calday" style="visibility:hidden;"></div>`;
+        }
+
+        for (let d = 1; d <= n; d++) {
+          const k = dateKey(new Date(hViewYear, hViewMonth, d));
+          const done = habitData.habits.filter((h) => hIsDone(k, h.id)).length;
+          const dots = habitData.habits.slice(0, 14).map((h) => `<i class="dot ${hIsDone(k, h.id) ? "on" : ""}"></i>`).join("");
+          html += `
+            <button type="button" class="calday ${k === selKey ? "selected" : ""} ${k === todayKey ? "today" : ""}" data-hdate="${k}">
+              <span class="daynum">${d}</span>
+              <span class="calmeta">${done}/${habitData.habits.length} · ${hDayRate(k)}%</span>
+              <span class="minidots">${dots}</span>
+            </button>
+          `;
+        }
+
+        const grid = document.getElementById("hCalendarGrid");
+        grid.innerHTML = html;
+        grid.querySelectorAll("[data-hdate]").forEach((btn) => {
+          btn.onclick = () => {
+            hSelected = parseDate(btn.dataset.hdate);
+            renderHabitsAll();
+          };
+        });
+
+        document.getElementById("hMonthTitle").textContent = `${hViewYear} / ${String(hViewMonth + 1).padStart(2, "0")}`;
+        document.getElementById("hTableMonth").textContent = `${hViewYear} · ${hViewMonth + 1}月`;
+      }
+
+      function renderHTable() {
+        const n = hDaysInViewMonth();
+        const wd = ["日", "月", "火", "水", "木", "金", "土"];
+        const selKey = dateKey(hSelected);
+
+        let html = "<thead><tr><th>MY HABITS</th>";
+        for (let d = 1; d <= n; d++) {
+          const dt = new Date(hViewYear, hViewMonth, d);
+          const k = dateKey(dt);
+          html += `<th class="mday ${k === selKey ? "selected" : ""}" data-hpick="${k}">${d}<br>${wd[dt.getDay()]}</th>`;
+        }
+        html += "</tr></thead><tbody>";
+
+        if (!habitData.habits.length) {
+          html += `<tr><td colspan="${n + 1}">習慣を追加してください</td></tr>`;
+        } else {
+          habitData.habits.forEach((h) => {
+            html += `<tr><td>${esc(h.name)}</td>`;
+            for (let d = 1; d <= n; d++) {
+              const k = dateKey(new Date(hViewYear, hViewMonth, d));
+              html += `<td><input class="mcheck" type="checkbox" aria-label="${esc(h.name)} ${d}日" data-hdate-chk="${k}" data-hid="${h.id}" ${hIsDone(k, h.id) ? "checked" : ""}></td>`;
+            }
+            html += "</tr>";
+          });
+        }
+        html += "</tbody>";
+
+        const tbl = document.getElementById("hTrackerTable");
+        tbl.innerHTML = html;
+        tbl.querySelectorAll("[data-hpick]").forEach((th) => {
+          th.onclick = () => {
+            hSelected = parseDate(th.dataset.hpick);
+            renderHabitsAll();
+          };
+        });
+        tbl.querySelectorAll("[data-hdate-chk]").forEach((chk) => {
+          chk.onchange = () => hSetDone(chk.dataset.hdateChk, Number(chk.dataset.hid), chk.checked);
+        });
+      }
+
+      function renderHDaily() {
+        const k = dateKey(hSelected);
+        const done = habitData.habits.filter((h) => hIsDone(k, h.id)).length;
+        const total = habitData.habits.length;
+        const pct = total ? Math.round((done / total) * 100) : 0;
+
+        document.getElementById("hDailyDate").textContent = dotDate(hSelected);
+        document.getElementById("hDayRate").textContent = `${pct}%`;
+        document.getElementById("hDayBar").style.width = `${pct}%`;
+        document.getElementById("hDonutPct").textContent = `${pct}%`;
+        document.getElementById("hDonutCount").textContent = `${done} / ${total}`;
+        document.getElementById("hDailyDonut").style.background = `conic-gradient(var(--blue-mid) ${pct * 3.6}deg, #e7edf7 0deg)`;
+
+        const listEl = document.getElementById("hDailyList");
+        listEl.innerHTML = total
+          ? habitData.habits.map((h) => {
+              const checked = hIsDone(k, h.id);
+              return `
+                <div class="habit-item ${checked ? "done" : ""}">
+                  <input type="checkbox" id="hd_${h.id}" data-hdaily="${h.id}" ${checked ? "checked" : ""}>
+                  <label for="hd_${h.id}">${esc(h.name)}</label>
+                  ${checked ? `<span class="done-mark">DONE</span>` : ""}
+                </div>
+              `;
+            }).join("")
+          : `<div class="sub">習慣を追加してください。</div>`;
+
+        listEl.querySelectorAll("[data-hdaily]").forEach((chk) => {
+          chk.onchange = () => hSetDone(k, Number(chk.dataset.hdaily), chk.checked);
+        });
+
+        const noteEl = document.getElementById("hDailyNote");
+        noteEl.value = habitData.notes[k] || "";
+        noteEl.oninput = () => {
+          habitData.notes[k] = noteEl.value;
+          saveHabitData();
+        };
+      }
+
+      function renderHAnalysis() {
+        const n = hDaysInViewMonth();
+        const rates = Array.from({ length: n }, (_, i) => hDayRate(dateKey(new Date(hViewYear, hViewMonth, i + 1))));
+        const avg = Math.round(rates.reduce((a, b) => a + b, 0) / (n || 1));
+
+        document.getElementById("hMonthRate").textContent = `${avg}%`;
+        document.getElementById("hMonthBar").style.width = `${avg}%`;
+        document.getElementById("hAllCount").textContent = String(habitData.habits.length);
+
+        document.getElementById("hMonthBars").innerHTML = rates.map((v, idx) => `
+          <div class="bar-col" title="${idx + 1}日: ${v}%">
+            <div class="bar-fill" style="height:${Math.max(2, v)}%;"></div>
+            <span>${idx + 1}</span>
+          </div>
+        `).join("");
+
+        document.getElementById("hHabitAnalysis").innerHTML = habitData.habits.length
+          ? habitData.habits.map((h) => {
+              const c = Array.from({ length: n }, (_, i) => hIsDone(dateKey(new Date(hViewYear, hViewMonth, i + 1)), h.id)).filter(Boolean).length;
+              const p = Math.round((c / n) * 100);
+              return `
+                <div class="analysis-row">
+                  <span class="analysis-name" title="${esc(h.name)}">${esc(h.name)}</span>
+                  <div class="analysis-track"><i style="width:${p}%;"></i></div>
+                  <span class="analysis-pct">${p}%</span>
+                </div>
+              `;
+            }).join("")
+          : `<div class="sub">習慣がありません。</div>`;
+      }
+
+      function renderHManage() {
+        const listEl = document.getElementById("hManageList");
+        listEl.innerHTML = habitData.habits.map((h) => `
+          <div class="manage-row">
+            <span>${esc(h.name)}</span>
+            <button type="button" class="remove" title="削除" data-hremove="${h.id}">×</button>
+          </div>
+        `).join("");
+
+        listEl.querySelectorAll("[data-hremove]").forEach((btn) => {
+          btn.onclick = () => {
+            const id = Number(btn.dataset.hremove);
+            habitData.habits = habitData.habits.filter((h) => h.id !== id);
+            Object.values(habitData.checks).forEach((obj) => {
+              if (obj) delete obj[id];
+            });
+            saveHabitData();
+            renderHabitsAll();
+            showToast("習慣を削除しました");
+          };
+        });
+      }
+
+      function renderHabitsAll() {
+        document.getElementById("hDateJump").value = dateKey(hSelected);
+        renderHWeekly();
+        renderHCalendar();
+        renderHTable();
+        renderHDaily();
+        renderHAnalysis();
+        renderHManage();
+      }
+
+      function hShiftMonth(delta) {
+        const d = new Date(hViewYear, hViewMonth + delta, 1);
+        hViewYear = d.getFullYear();
+        hViewMonth = d.getMonth();
+        const maxDay = new Date(hViewYear, hViewMonth + 1, 0).getDate();
+        hSelected = new Date(hViewYear, hViewMonth, Math.min(hSelected.getDate(), maxDay));
+        renderHabitsAll();
+      }
+
+      document.getElementById("hPrevMonth").onclick = () => hShiftMonth(-1);
+      document.getElementById("hNextMonth").onclick = () => hShiftMonth(1);
+      document.getElementById("hTodayBtn").onclick = () => {
+        hSelected = new Date(habitToday);
+        hViewYear = habitToday.getFullYear();
+        hViewMonth = habitToday.getMonth();
+        renderHabitsAll();
+      };
+      document.getElementById("hDateJump").onchange = (e) => {
+        if (!e.target.value) return;
+        hSelected = parseDate(e.target.value);
+        hViewYear = hSelected.getFullYear();
+        hViewMonth = hSelected.getMonth();
+        renderHabitsAll();
+      };
+      document.getElementById("hPrevDay").onclick = () => {
+        hSelected.setDate(hSelected.getDate() - 1);
+        hViewYear = hSelected.getFullYear();
+        hViewMonth = hSelected.getMonth();
+        renderHabitsAll();
+      };
+      document.getElementById("hNextDay").onclick = () => {
+        hSelected.setDate(hSelected.getDate() + 1);
+        hViewYear = hSelected.getFullYear();
+        hViewMonth = hSelected.getMonth();
+        renderHabitsAll();
+      };
+      document.getElementById("hAddForm").onsubmit = (e) => {
+        e.preventDefault();
+        const input = document.getElementById("hNewHabit");
+        const name = input.value.trim();
+        if (!name) return;
+        habitData.habits.push({ id: Date.now(), name });
+        input.value = "";
+        saveHabitData();
+        renderHabitsAll();
+        showToast("習慣を追加しました");
+      };
+      document.getElementById("hExportBtn").onclick = () => {
+        const blob = new Blob([JSON.stringify(habitData, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "habit-forge-backup.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("習慣バックアップを書き出しました");
+      };
+      document.getElementById("hImportFile").onchange = async (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        try {
+          const parsed = JSON.parse(await f.text());
+          if (!Array.isArray(parsed.habits) || !parsed.checks) throw new Error("invalid");
+          habitData = {
+            habits: parsed.habits,
+            checks: parsed.checks,
+            notes: parsed.notes || {}
+          };
+          saveHabitData();
+          renderHabitsAll();
+          showToast("習慣バックアップを読み込みました");
+        } catch (_) {
+          showToast("ファイルを読み込めませんでした");
+        }
+        e.target.value = "";
+      };
+      document.getElementById("hResetDemoBtn").onclick = () => {
+        habitData = createHabitDemo();
+        hSelected = new Date(habitToday);
+        hViewYear = habitToday.getFullYear();
+        hViewMonth = habitToday.getMonth();
+        saveHabitData();
+        renderHabitsAll();
+        showToast("習慣デモデータを復元しました");
+      };
+
+      // ==================== WORKOUT TRACKER データ＆ロジック ====================
+      function makeSetObj(weight, reps, rpe, done) {
+        return {
+          id: "ws_" + Math.random().toString(36).slice(2, 9),
+          weight: Number(weight) || 0,
+          reps: Number(reps) || 0,
+          rpe: rpe === "" || rpe == null ? "" : Number(rpe),
+          done: Boolean(done)
+        };
+      }
+
+      function createWorkoutDemo() {
+        const sessions = {};
+        const notes = {};
+        const start = new Date(2026, 8, 4);
+        const end = new Date(2026, 11, 4);
+        let idx = 0;
+
+        for (let cur = new Date(start); cur <= end; cur.setDate(cur.getDate() + 1)) {
+          const dow = cur.getDay();
+          if (dow === 1 || dow === 2 || dow === 4 || dow === 5) {
+            const k = dateKey(cur);
+            const prog = Math.min(1, idx / 52);
+            const plan = idx % 4;
+            const list = [];
+
+            if (plan === 0) {
+              const bW = Math.round((65 + prog * 17.5) * 2) / 2;
+              const iW = Math.round((22 + prog * 6) * 2) / 2;
+              const pW = Math.round((25 + prog * 10) * 2.5) / 2.5;
+              list.push({
+                exerciseId: "bench-press",
+                sets: [
+                  makeSetObj(bW - 5, 10, 7, true),
+                  makeSetObj(bW, 8, 8, true),
+                  makeSetObj(bW, 7, 8.5, true),
+                  makeSetObj(bW - 2.5, 8, 8, k !== "2026-12-04")
+                ]
+              });
+              list.push({
+                exerciseId: "incline-db-press",
+                sets: [
+                  makeSetObj(iW, 10, 8, true),
+                  makeSetObj(iW, 9, 8.5, true),
+                  makeSetObj(iW, 8, 9, k !== "2026-12-04")
+                ]
+              });
+              list.push({
+                exerciseId: "tricep-pushdown",
+                sets: [
+                  makeSetObj(pW, 12, 8, true),
+                  makeSetObj(pW, 11, 8.5, true),
+                  makeSetObj(pW, 10, 9, k !== "2026-12-04")
+                ]
+              });
+              notes[k] = "胸の上部と三頭筋の張りが良好。肩甲骨の固定を意識。";
+            } else if (plan === 1) {
+              const rW = Math.round((55 + prog * 15) * 2.5) / 2.5;
+              const lW = Math.round((50 + prog * 15) * 2.5) / 2.5;
+              const cW = Math.round((12 + prog * 4) * 2) / 2;
+              list.push({
+                exerciseId: "barbell-row",
+                sets: [
+                  makeSetObj(rW, 9, 8, true),
+                  makeSetObj(rW, 8, 8.5, true),
+                  makeSetObj(rW, 8, 9, true)
+                ]
+              });
+              list.push({
+                exerciseId: "lat-pulldown",
+                sets: [
+                  makeSetObj(lW, 10, 8, true),
+                  makeSetObj(lW, 10, 8.5, true),
+                  makeSetObj(lW, 9, 9, true)
+                ]
+              });
+              list.push({
+                exerciseId: "db-curl",
+                sets: [
+                  makeSetObj(cW, 11, 8, true),
+                  makeSetObj(cW, 10, 8.5, true)
+                ]
+              });
+              notes[k] = "広背筋のストレッチと収縮をしっかりコントロール。";
+            } else if (plan === 2) {
+              const sW = Math.round((80 + prog * 22.5) * 2.5) / 2.5;
+              const dW = Math.round((70 + prog * 20) * 2.5) / 2.5;
+              list.push({
+                exerciseId: "squat",
+                sets: [
+                  makeSetObj(sW, 8, 8, true),
+                  makeSetObj(sW, 7, 8.5, true),
+                  makeSetObj(sW, 7, 9, true),
+                  makeSetObj(sW - 5, 8, 8, true)
+                ]
+              });
+              list.push({
+                exerciseId: "rdl",
+                sets: [
+                  makeSetObj(dW, 10, 8, true),
+                  makeSetObj(dW, 9, 8.5, true),
+                  makeSetObj(dW, 9, 9, true)
+                ]
+              });
+              list.push({
+                exerciseId: "hanging-leg-raise",
+                sets: [
+                  makeSetObj(0, 14, 7.5, true),
+                  makeSetObj(0, 12, 8, true)
+                ]
+              });
+              notes[k] = "脚トレ後は睡眠と栄養補給を多めに確保。";
+            } else {
+              const oW = Math.round((37.5 + prog * 10) * 2.5) / 2.5;
+              const srW = Math.round((8 + prog * 4) * 2) / 2;
+              list.push({
+                exerciseId: "ohp",
+                sets: [
+                  makeSetObj(oW, 8, 8, true),
+                  makeSetObj(oW, 7, 8.5, true),
+                  makeSetObj(oW, 7, 9, true)
+                ]
+              });
+              list.push({
+                exerciseId: "side-raise",
+                sets: [
+                  makeSetObj(srW, 15, 8, true),
+                  makeSetObj(srW, 14, 8.5, true),
+                  makeSetObj(srW, 13, 9, true)
+                ]
+              });
+              notes[k] = "肩の調子良好。反り腰にならないよう体幹を締める。";
+            }
+
+            sessions[k] = list;
+            idx++;
+          }
+        }
+
+        return {
+          exercises: DEFAULT_EXERCISES.map((x) => ({ ...x })),
+          sessions,
+          notes
+        };
+      }
+
+      function loadWorkoutData() {
+        try {
+          const raw = localStorage.getItem(WORKOUT_STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.exercises) && parsed.sessions) {
+              parsed.notes = parsed.notes || {};
+              return parsed;
+            }
+          }
+        } catch (_) {}
+        return createWorkoutDemo();
+      }
+
+      let workoutData = loadWorkoutData();
+      let wSelected = new Date(workoutToday);
+      let wViewYear = workoutToday.getFullYear();
+      let wViewMonth = workoutToday.getMonth();
+
+      function saveWorkoutData() {
+        try {
+          localStorage.setItem(WORKOUT_STORAGE_KEY, JSON.stringify(workoutData));
+        } catch (_) {}
+      }
+
+      function wExMeta(id) {
+        return workoutData.exercises.find((e) => e.id === id) || { id, name: "種目", part: "胸" };
+      }
+
+      function wSetVol(s) {
+        if (!s || !s.done) return 0;
+        return Math.round((Math.max(0, Number(s.weight) || 0) * Math.max(0, Number(s.reps) || 0)) * 10) / 10;
+      }
+
+      function wEst1rm(weight, reps) {
+        const w = Number(weight) || 0;
+        const r = Number(reps) || 0;
+        if (w <= 0 || r <= 0) return 0;
+        if (r === 1) return Math.round(w * 10) / 10;
+        return Math.round(w * (1 + r / 30) * 10) / 10;
+      }
+
+      function wSessionEntries(k) {
+        if (!Array.isArray(workoutData.sessions[k])) {
+          workoutData.sessions[k] = [];
+        }
+        return workoutData.sessions[k];
+      }
+
+      function wDayStats(k) {
+        const entries = workoutData.sessions[k] || [];
+        let vol = 0;
+        let sets = 0;
+        for (const ex of entries) {
+          for (const s of ex.sets || []) {
+            if (s.done) {
+              sets++;
+              vol += wSetVol(s);
+            }
+          }
+        }
+        return { vol: Math.round(vol * 10) / 10, sets, exCount: entries.length };
+      }
+
+      function wFindPrevSets(exId, beforeKey) {
+        const keys = Object.keys(workoutData.sessions).sort().reverse();
+        for (const k of keys) {
+          if (k >= beforeKey) continue;
+          const found = (workoutData.sessions[k] || []).find((e) => e.exerciseId === exId && e.sets && e.sets.length);
+          if (found) {
+            return {
+              dateKey: k,
+              sets: found.sets.map((s) => makeSetObj(s.weight, s.reps, s.rpe, false))
+            };
+          }
+        }
+        return null;
+      }
+
+      function wComputeStats() {
+        const prMap = {};
+        workoutData.exercises.forEach((ex) => {
+          prMap[ex.id] = { maxWeight: 0, est1rm: 0, maxVol: 0, history: [] };
+        });
+
+        let globalBest1rm = 0;
+        let globalBestEx = "対象種目なし";
+
+        Object.keys(workoutData.sessions).sort().forEach((k) => {
+          for (const entry of workoutData.sessions[k] || []) {
+            if (!prMap[entry.exerciseId]) {
+              prMap[entry.exerciseId] = { maxWeight: 0, est1rm: 0, maxVol: 0, history: [] };
+            }
+            let sVol = 0;
+            let topW = 0;
+            let topR = 0;
+            let best1 = 0;
+            for (const s of entry.sets || []) {
+              if (!s.done) continue;
+              const w = Number(s.weight) || 0;
+              const r = Number(s.reps) || 0;
+              const v = wSetVol(s);
+              const e1 = wEst1rm(w, r);
+              sVol += v;
+              if (w > prMap[entry.exerciseId].maxWeight) prMap[entry.exerciseId].maxWeight = w;
+              if (e1 > prMap[entry.exerciseId].est1rm) prMap[entry.exerciseId].est1rm = e1;
+              if (e1 > globalBest1rm) {
+                globalBest1rm = e1;
+                globalBestEx = wExMeta(entry.exerciseId).name;
+              }
+              if (e1 >= best1) {
+                best1 = e1;
+                topW = w;
+                topR = r;
+              }
+            }
+            if (sVol > 0 || topW > 0) {
+              if (sVol > prMap[entry.exerciseId].maxVol) prMap[entry.exerciseId].maxVol = Math.round(sVol * 10) / 10;
+              prMap[entry.exerciseId].history.push({
+                dateKey: k,
+                topW,
+                topR,
+                est1rm: Math.round(best1 * 10) / 10,
+                vol: Math.round(sVol * 10) / 10
+              });
+            }
+          }
+        });
+
+        return { prMap, globalBest1rm, globalBestEx };
+      }
+
+      function populateWSelects() {
+        const part = document.getElementById("wFilterPart").value;
+        const filtered = part === "ALL"
+          ? workoutData.exercises
+          : workoutData.exercises.filter((e) => e.part === part);
+
+        const addSel = document.getElementById("wExSelect");
+        addSel.innerHTML = filtered.length
+          ? filtered.map((e) => `<option value="${esc(e.id)}">[${esc(e.part)}] ${esc(e.name)}</option>`).join("")
+          : `<option value="">該当種目なし</option>`;
+
+        const progSel = document.getElementById("wProgressExSelect");
+        const keep = progSel.value;
+        progSel.innerHTML = workoutData.exercises.map(
+          (e) => `<option value="${esc(e.id)}">[${esc(e.part)}] ${esc(e.name)}</option>`
+        ).join("");
+        if (keep && workoutData.exercises.some((e) => e.id === keep)) {
+          progSel.value = keep;
+        }
+      }
+
+      function renderWKPIs() {
+        const k = dateKey(wSelected);
+        document.getElementById("wSelectedDate").textContent = dotDate(wSelected);
+        document.getElementById("wDateJump").value = k;
+        document.getElementById("wSessionHeading").textContent = jpDate(wSelected);
+
+        const dayInfo = wDayStats(k);
+        document.getElementById("wDayVolume").textContent = `${dayInfo.vol.toLocaleString()} kg`;
+        document.getElementById("wDayVolBar").style.width = `${Math.min(100, Math.round((dayInfo.vol / 6000) * 100))}%`;
+        document.getElementById("wDaySetsNote").textContent = `完了 ${dayInfo.sets} セット`;
+
+        const weekStart = new Date(wSelected);
+        weekStart.setDate(weekStart.getDate() - ((weekStart.getDay() + 6) % 7));
+        let wSessions = 0;
+        let wVol = 0;
+        for (let i = 0; i < 7; i++) {
+          const d = new Date(weekStart);
+          d.setDate(weekStart.getDate() + i);
+          const info = wDayStats(dateKey(d));
+          if (info.vol > 0 || info.sets > 0) wSessions++;
+          wVol += info.vol;
+        }
+        document.getElementById("wWeekSessions").textContent = `${wSessions} 回`;
+        document.getElementById("wWeekVolumeNote").textContent = `週間負荷 ${Math.round(wVol).toLocaleString()} kg`;
+
+        const daysInM = new Date(wViewYear, wViewMonth + 1, 0).getDate();
+        let mVol = 0;
+        let mDays = 0;
+        for (let d = 1; d <= daysInM; d++) {
+          const info = wDayStats(dateKey(new Date(wViewYear, wViewMonth, d)));
+          if (info.vol > 0 || info.sets > 0) mDays++;
+          mVol += info.vol;
+        }
+        const mRounded = Math.round(mVol * 10) / 10;
+        document.getElementById("wMonthVolume").textContent = `${mRounded.toLocaleString()} kg`;
+        document.getElementById("wMonthVolBar").style.width = `${Math.min(100, Math.round((mRounded / 80000) * 100))}%`;
+        document.getElementById("wMonthDaysNote").textContent = `${wViewMonth + 1}月トレ ${mDays} 日`;
+
+        const { globalBest1rm, globalBestEx } = wComputeStats();
+        document.getElementById("wTop1rm").textContent = `${globalBest1rm.toLocaleString()} kg`;
+        document.getElementById("wTop1rmEx").textContent = globalBest1rm > 0 ? globalBestEx : "対象種目なし";
+      }
+
+      function renderWSession() {
+        const k = dateKey(wSelected);
+        const entries = wSessionEntries(k);
+        const stack = document.getElementById("wSessionStack");
+
+        if (!entries.length) {
+          stack.innerHTML = `<div class="empty-box">この日のウエイト記録はまだありません。上のフォームから種目を追加してください。</div>`;
+        } else {
+          stack.innerHTML = entries.map((entry, exIdx) => {
+            const meta = wExMeta(entry.exerciseId);
+            const sets = entry.sets || [];
+            const exVol = sets.reduce((sum, s) => sum + wSetVol(s), 0);
+            const doneSets = sets.filter((s) => s.done).length;
+
+            const rows = sets.map((s, sIdx) => `
+              <tr class="${s.done ? "completed-set" : ""}">
+                <td class="set-num">${sIdx + 1}</td>
+                <td><input class="select mini-input" type="number" step="0.5" min="0" max="999" aria-label="${esc(meta.name)} ${sIdx + 1}セット目 重量" data-wact="edit" data-ex="${exIdx}" data-set="${sIdx}" data-field="weight" value="${s.weight}"></td>
+                <td><input class="select mini-input" type="number" step="1" min="0" max="200" aria-label="${esc(meta.name)} ${sIdx + 1}セット目 回数" data-wact="edit" data-ex="${exIdx}" data-set="${sIdx}" data-field="reps" value="${s.reps}"></td>
+                <td><input class="select rpe-input" type="number" step="0.5" min="1" max="10" placeholder="RPE" aria-label="${esc(meta.name)} ${sIdx + 1}セット目 RPE" data-wact="edit" data-ex="${exIdx}" data-set="${sIdx}" data-field="rpe" value="${s.rpe ?? ""}"></td>
+                <td style="font-family:'Oswald',sans-serif;font-weight:600;color:var(--navy);">${s.done ? `${wSetVol(s).toLocaleString()} kg` : "—"}</td>
+                <td style="text-align:center;"><input class="set-check" type="checkbox" aria-label="${esc(meta.name)} ${sIdx + 1}セット目 完了" data-wact="toggle" data-ex="${exIdx}" data-set="${sIdx}" ${s.done ? "checked" : ""}></td>
+                <td style="text-align:right;white-space:nowrap;">
+                  <button type="button" class="btn outline sm" data-wact="dup-set" data-ex="${exIdx}" data-set="${sIdx}">複製</button>
+                  <button type="button" class="btn danger sm" data-wact="del-set" data-ex="${exIdx}" data-set="${sIdx}">×</button>
+                </td>
+              </tr>
+            `).join("");
+
+            return `
+              <div class="ex-card">
+                <div class="ex-head">
+                  <div class="ex-title-wrap">
+                    <h3>${esc(meta.name)}</h3>
+                    <span class="part-pill">${esc(meta.part)}</span>
+                    <span class="sub" style="margin:0;">完了 ${doneSets}/${sets.length} · 負荷 ${Math.round(exVol * 10) / 10} kg</span>
+                  </div>
+                  <div class="controls">
+                    <button type="button" class="btn outline sm" data-wact="prev-set" data-ex="${exIdx}">前回セット追加</button>
+                    <button type="button" class="btn danger sm" data-wact="del-ex" data-ex="${exIdx}">種目削除</button>
+                  </div>
+                </div>
+                <div class="sets-scroll">
+                  <table class="sets-table">
+                    <thead>
+                      <tr>
+                        <th style="text-align:center;">SET</th>
+                        <th>重量 (kg)</th>
+                        <th>回数</th>
+                        <th>RPE</th>
+                        <th>負荷</th>
+                        <th style="text-align:center;">完了</th>
+                        <th style="text-align:right;">操作</th>
+                      </tr>
+                    </thead>
+                    <tbody>${rows}</tbody>
+                  </table>
+                </div>
+                <div style="margin-top:10px;">
+                  <button type="button" class="btn outline sm" data-wact="add-set" data-ex="${exIdx}">＋ セットを追加</button>
+                </div>
+              </div>
+            `;
+          }).join("");
+        }
+
+        const noteEl = document.getElementById("wSessionNote");
+        noteEl.value = workoutData.notes[k] || "";
+        noteEl.oninput = () => {
+          workoutData.notes[k] = noteEl.value;
+          saveWorkoutData();
+        };
+      }
+
+      function renderWCalendar() {
+        document.getElementById("wMonthTitle").textContent = `${wViewYear} / ${String(wViewMonth + 1).padStart(2, "0")}`;
+        const weekdays = ["月", "火", "水", "木", "金", "土", "日"];
+        let html = weekdays.map((w) => `<div class="weekday">${w}</div>`).join("");
+
+        const first = new Date(wViewYear, wViewMonth, 1);
+        const blanks = (first.getDay() + 6) % 7;
+        const n = new Date(wViewYear, wViewMonth + 1, 0).getDate();
+        const selKey = dateKey(wSelected);
+        const todayKey = dateKey(workoutToday);
+
+        for (let i = 0; i < blanks; i++) {
+          html += `<div class="calday" style="visibility:hidden;"></div>`;
+        }
+
+        for (let d = 1; d <= n; d++) {
+          const k = dateKey(new Date(wViewYear, wViewMonth, d));
+          const info = wDayStats(k);
+          html += `
+            <button type="button" class="calday ${k === selKey ? "selected" : ""} ${k === todayKey ? "today" : ""}" data-wpick="${k}">
+              <span class="daynum">${d}</span>
+              <span class="calvol">${info.vol > 0 ? `${info.vol.toLocaleString()} kg` : (info.sets > 0 ? `${info.sets} sets` : "—")}</span>
+              <span class="calmeta">${info.exCount > 0 ? `${info.exCount}種目 · ${info.sets}完了` : "OFF"}</span>
+            </button>
+          `;
+        }
+
+        const grid = document.getElementById("wCalendarGrid");
+        grid.innerHTML = html;
+        grid.querySelectorAll("[data-wpick]").forEach((btn) => {
+          btn.onclick = () => {
+            wSelected = parseDate(btn.dataset.wpick);
+            renderWorkoutAll();
+          };
+        });
+      }
+
+      function renderWProgress() {
+        const { prMap } = wComputeStats();
+        const exId = document.getElementById("wProgressExSelect").value || (workoutData.exercises[0] && workoutData.exercises[0].id);
+        const info = prMap[exId] || { maxWeight: 0, est1rm: 0, maxVol: 0, history: [] };
+
+        document.getElementById("wPrWeight").textContent = `${info.maxWeight.toLocaleString()} kg`;
+        document.getElementById("wPr1rm").textContent = `${info.est1rm.toLocaleString()} kg`;
+        document.getElementById("wPrVol").textContent = `${info.maxVol.toLocaleString()} kg`;
+
+        const recent = info.history.slice(-10);
+        const maxH = Math.max(1, ...recent.map((h) => h.vol));
+        document.getElementById("wTrendBars").innerHTML = recent.length
+          ? recent.map((h) => {
+              const pct = Math.max(6, Math.round((h.vol / maxH) * 100));
+              return `
+                <div class="lift-col" title="${h.dateKey}: ${h.vol.toLocaleString()} kg (1RM ${h.est1rm} kg)">
+                  <small>${(Math.round(h.vol / 100) / 10)}k</small>
+                  <i style="height:${pct}%;"></i>
+                  <span>${h.dateKey.slice(5)}</span>
+                </div>
+              `;
+            }).join("")
+          : `<div class="sub" style="margin:auto;">完了セット履歴がありません。</div>`;
+
+        document.getElementById("wHistoryBody").innerHTML = info.history.length
+          ? info.history.slice().reverse().slice(0, 7).map((h) => `
+              <tr>
+                <td>${h.dateKey}</td>
+                <td>${h.topW} kg × ${h.topR}回</td>
+                <td>${h.est1rm} kg</td>
+                <td>${h.vol.toLocaleString()} kg</td>
+              </tr>
+            `).join("")
+          : `<tr><td colspan="4" style="color:var(--muted);">記録なし</td></tr>`;
+
+        // 部位別ボリューム（表示月）
+        const partVols = {};
+        BODY_PARTS.forEach((p) => { partVols[p] = 0; });
+        const daysInM = new Date(wViewYear, wViewMonth + 1, 0).getDate();
+        for (let d = 1; d <= daysInM; d++) {
+          const k = dateKey(new Date(wViewYear, wViewMonth, d));
+          for (const entry of workoutData.sessions[k] || []) {
+            const meta = wExMeta(entry.exerciseId);
+            for (const s of entry.sets || []) {
+              if (s.done && partVols[meta.part] !== undefined) {
+                partVols[meta.part] += wSetVol(s);
+              }
+            }
+          }
+        }
+
+        const maxP = Math.max(1, ...Object.values(partVols));
+        document.getElementById("wMuscleBars").innerHTML = BODY_PARTS.map((p) => {
+          const v = Math.round((partVols[p] || 0) * 10) / 10;
+          const pct = Math.min(100, Math.round((v / maxP) * 100));
+          return `
+            <div class="analysis-row">
+              <span class="analysis-name">${p}</span>
+              <div class="analysis-track"><i style="width:${pct}%;"></i></div>
+              <span class="analysis-pct">${v.toLocaleString()} kg</span>
+            </div>
+          `;
+        }).join("");
+      }
+
+      function renderWMaster() {
+        const used = new Set();
+        Object.values(workoutData.sessions).forEach((arr) => {
+          (arr || []).forEach((e) => used.add(e.exerciseId));
+        });
+
+        const listEl = document.getElementById("wExerciseMasterList");
+        listEl.innerHTML = workoutData.exercises.map((ex) => {
+          const inUse = used.has(ex.id);
+          return `
+            <div class="manage-row">
+              <span class="part-pill">${esc(ex.part)}</span>
+              <span>${esc(ex.name)}</span>
+              <button type="button" class="remove" title="${inUse ? "記録使用中のため削除不可" : "削除"}" data-wdel-master="${esc(ex.id)}" ${inUse ? "disabled style='opacity:.35;cursor:not-allowed;'" : ""}>×</button>
+            </div>
+          `;
+        }).join("");
+
+        listEl.querySelectorAll("[data-wdel-master]").forEach((btn) => {
+          btn.onclick = () => {
+            const id = btn.dataset.wdelMaster;
+            workoutData.exercises = workoutData.exercises.filter((e) => e.id !== id);
+            saveWorkoutData();
+            populateWSelects();
+            renderWorkoutAll();
+            showToast("種目を削除しました");
+          };
+        });
+      }
+
+      function renderWorkoutAll() {
+        renderWKPIs();
+        renderWSession();
+        renderWCalendar();
+        renderWProgress();
+        renderWMaster();
+      }
+
+      // レストタイマー
+      let restSec = 90;
+      let restRem = 90;
+      let restRunning = false;
+      let restDone = false;
+      let restInterval = null;
+
+      function formatTimer(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+      }
+
+      function renderRest() {
+        const clock = document.getElementById("wRestClock");
+        clock.textContent = formatTimer(restRem);
+        clock.classList.toggle("running", restRunning);
+        clock.classList.toggle("done", restDone && !restRunning);
+        document.getElementById("wRestToggleBtn").textContent = restRunning ? "PAUSE" : "START";
+      }
+
+      function startRest(newSec) {
+        if (typeof newSec === "number") {
+          restSec = newSec;
+          restRem = newSec;
+        }
+        if (restRem <= 0) restRem = restSec;
+        restDone = false;
+        clearInterval(restInterval);
+        restRunning = true;
+        renderRest();
+        restInterval = setInterval(() => {
+          restRem -= 1;
+          if (restRem <= 0) {
+            restRem = 0;
+            restRunning = false;
+            restDone = true;
+            clearInterval(restInterval);
+            playBeep();
+            showToast("レストタイマー終了！次のセットへ");
+          }
+          renderRest();
+        }, 1000);
+      }
+
+      function pauseRest() {
+        clearInterval(restInterval);
+        restRunning = false;
+        renderRest();
+      }
+
+      document.querySelectorAll("[data-rest-sec]").forEach((btn) => {
+        btn.onclick = () => startRest(Number(btn.dataset.restSec));
+      });
+      document.getElementById("wRestToggleBtn").onclick = () => {
+        if (restRunning) pauseRest();
+        else startRest();
+      };
+      document.getElementById("wRestResetBtn").onclick = () => {
+        pauseRest();
+        restRem = restSec;
+        restDone = false;
+        renderRest();
+      };
+
+      document.getElementById("wTodayBtn").onclick = () => {
+        wSelected = new Date(workoutToday);
+        wViewYear = workoutToday.getFullYear();
+        wViewMonth = workoutToday.getMonth();
+        renderWorkoutAll();
+      };
+      document.getElementById("wPrevDay").onclick = () => {
+        wSelected.setDate(wSelected.getDate() - 1);
+        wViewYear = wSelected.getFullYear();
+        wViewMonth = wSelected.getMonth();
+        renderWorkoutAll();
+      };
+      document.getElementById("wNextDay").onclick = () => {
+        wSelected.setDate(wSelected.getDate() + 1);
+        wViewYear = wSelected.getFullYear();
+        wViewMonth = wSelected.getMonth();
+        renderWorkoutAll();
+      };
+      document.getElementById("wDateJump").onchange = (e) => {
+        if (!e.target.value) return;
+        wSelected = parseDate(e.target.value);
+        wViewYear = wSelected.getFullYear();
+        wViewMonth = wSelected.getMonth();
+        renderWorkoutAll();
+      };
+      document.getElementById("wPrevMonth").onclick = () => {
+        const d = new Date(wViewYear, wViewMonth - 1, 1);
+        wViewYear = d.getFullYear();
+        wViewMonth = d.getMonth();
+        renderWorkoutAll();
+      };
+      document.getElementById("wNextMonth").onclick = () => {
+        const d = new Date(wViewYear, wViewMonth + 1, 1);
+        wViewYear = d.getFullYear();
+        wViewMonth = d.getMonth();
+        renderWorkoutAll();
+      };
+      document.getElementById("wFilterPart").onchange = populateWSelects;
+      document.getElementById("wProgressExSelect").onchange = renderWProgress;
+
+      document.getElementById("wAddExForm").onsubmit = (e) => {
+        e.preventDefault();
+        const exId = document.getElementById("wExSelect").value;
+        if (!exId) return;
+        const k = dateKey(wSelected);
+        const entries = wSessionEntries(k);
+        const prev = wFindPrevSets(exId, k);
+        entries.push({
+          exerciseId: exId,
+          sets: prev ? prev.sets : [makeSetObj(20, 10, 8, false)]
+        });
+        saveWorkoutData();
+        renderWorkoutAll();
+        showToast("種目をセッションに追加しました");
+      };
+
+      document.getElementById("wCopyPrevBtn").onclick = () => {
+        const k = dateKey(wSelected);
+        const keys = Object.keys(workoutData.sessions).sort().reverse();
+        const srcKey = keys.find((dk) => dk < k && Array.isArray(workoutData.sessions[dk]) && workoutData.sessions[dk].length > 0);
+        if (!srcKey) {
+          showToast("複製できる過去セッションがありません");
+          return;
+        }
+        workoutData.sessions[k] = workoutData.sessions[srcKey].map((entry) => ({
+          exerciseId: entry.exerciseId,
+          sets: (entry.sets || []).map((s) => makeSetObj(s.weight, s.reps, s.rpe, false))
+        }));
+        saveWorkoutData();
+        renderWorkoutAll();
+        showToast(`${srcKey} のセッションを複製しました`);
+      };
+
+      document.getElementById("wClearDayBtn").onclick = () => {
+        const k = dateKey(wSelected);
+        delete workoutData.sessions[k];
+        delete workoutData.notes[k];
+        saveWorkoutData();
+        renderWorkoutAll();
+        showToast("この日のウエイト記録をクリアしました");
+      };
+
+      const wStack = document.getElementById("wSessionStack");
+      wStack.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-wact]");
+        if (!btn) return;
+        const act = btn.dataset.wact;
+        const exIdx = Number(btn.dataset.ex);
+        const setIdx = Number(btn.dataset.set);
+        const k = dateKey(wSelected);
+        const entries = wSessionEntries(k);
+        const entry = entries[exIdx];
+        if (!entry) return;
+
+        if (act === "add-set") {
+          const last = entry.sets[entry.sets.length - 1];
+          entry.sets.push(last ? makeSetObj(last.weight, last.reps, last.rpe, false) : makeSetObj(20, 10, 8, false));
+          saveWorkoutData();
+          renderWorkoutAll();
+        } else if (act === "dup-set") {
+          const src = entry.sets[setIdx];
+          if (!src) return;
+          entry.sets.splice(setIdx + 1, 0, makeSetObj(src.weight, src.reps, src.rpe, false));
+          saveWorkoutData();
+          renderWorkoutAll();
+        } else if (act === "del-set") {
+          entry.sets.splice(setIdx, 1);
+          if (!entry.sets.length) entries.splice(exIdx, 1);
+          saveWorkoutData();
+          renderWorkoutAll();
+        } else if (act === "del-ex") {
+          entries.splice(exIdx, 1);
+          saveWorkoutData();
+          renderWorkoutAll();
+          showToast("種目を削除しました");
+        } else if (act === "prev-set") {
+          const prev = wFindPrevSets(entry.exerciseId, k);
+          if (!prev) {
+            showToast("過去記録がありません");
+            return;
+          }
+          entry.sets = entry.sets.concat(prev.sets);
+          saveWorkoutData();
+          renderWorkoutAll();
+          showToast(`${prev.dateKey} のセットを追加しました`);
+        }
+      });
+
+      wStack.addEventListener("change", (e) => {
+        const el = e.target;
+        const act = el.dataset.wact;
+        if (!act) return;
+        const exIdx = Number(el.dataset.ex);
+        const setIdx = Number(el.dataset.set);
+        const k = dateKey(wSelected);
+        const entry = wSessionEntries(k)[exIdx];
+        const setObj = entry && entry.sets[setIdx];
+        if (!setObj) return;
+
+        if (act === "toggle") {
+          setObj.done = el.checked;
+          saveWorkoutData();
+          renderWorkoutAll();
+          if (el.checked) startRest(restSec);
+        } else if (act === "edit") {
+          const field = el.dataset.field;
+          if (field === "weight" || field === "reps") {
+            setObj[field] = Math.max(0, Number(el.value) || 0);
+          } else if (field === "rpe") {
+            setObj.rpe = el.value === "" ? "" : Math.min(10, Math.max(1, Number(el.value) || 0));
+          }
+          saveWorkoutData();
+          renderWKPIs();
+          renderWCalendar();
+          renderWProgress();
+          renderWSession();
+        }
+      });
+
+      document.getElementById("wAddMasterForm").onsubmit = (e) => {
+        e.preventDefault();
+        const part = document.getElementById("wNewMasterPart").value;
+        const input = document.getElementById("wNewMasterName");
+        const name = input.value.trim();
+        if (!name) return;
+        const id = "ex-" + Date.now().toString(36);
+        workoutData.exercises.push({ id, name, part });
+        input.value = "";
+        saveWorkoutData();
+        populateWSelects();
+        renderWorkoutAll();
+        showToast(`「${name}」を追加しました`);
+      };
+
+      document.getElementById("wExportBtn").onclick = () => {
+        const blob = new Blob([JSON.stringify(workoutData, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "lift-forge-workout-backup.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("ウエイトバックアップを書き出しました");
+      };
+
+      document.getElementById("wImportFile").onchange = async (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        try {
+          const parsed = JSON.parse(await f.text());
+          if (!Array.isArray(parsed.exercises) || !parsed.sessions) throw new Error("invalid");
+          workoutData = {
+            exercises: parsed.exercises,
+            sessions: parsed.sessions,
+            notes: parsed.notes || {}
+          };
+          saveWorkoutData();
+          populateWSelects();
+          renderWorkoutAll();
+          showToast("ウエイトバックアップを読み込みました");
+        } catch (_) {
+          showToast("ファイルを読み込めませんでした");
+        }
+        e.target.value = "";
+      };
+
+      document.getElementById("wResetDemoBtn").onclick = () => {
+        workoutData = createWorkoutDemo();
+        wSelected = new Date(workoutToday);
+        wViewYear = workoutToday.getFullYear();
+        wViewMonth = workoutToday.getMonth();
+        saveWorkoutData();
+        populateWSelects();
+        renderWorkoutAll();
+        showToast("ウエイトデモデータを復元しました");
+      };
+
+      // ==================== 起動時初期化 ====================
+      let initialFont = "tall";
+      let initialPage = "habits";
+      try {
+        initialFont = localStorage.getItem(FONT_KEY) || "tall";
+        initialPage = localStorage.getItem(PAGE_KEY) || "habits";
+      } catch (_) {}
+
+      if (location.hash === "#workout") initialPage = "workout";
+      else if (location.hash === "#habits") initialPage = "habits";
+
+      applyFontMode(initialFont);
+      populateWSelects();
+      renderRest();
+      renderHabitsAll();
+      renderWorkoutAll();
+      switchPage(initialPage, false);
+    })();
+  </script>
+</body>
+</html>
